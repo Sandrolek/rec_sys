@@ -17,7 +17,7 @@ bash scripts/predict.sh lastfm 2   # то же для Last.fm 1K на весах
 bash scripts/run_all.sh            # всё исследование: Last.fm → MovieLens → отчёт
 ```
 
-Скрипты сами создают venv, ставят зависимости и скачивают данные и веса с Hugging Face. Нужны bash, curl и Python 3.10–3.13.
+Скрипты сами создают venv, ставят зависимости и скачивают данные и веса с Hugging Face. Нужны bash, curl и Python 3.10 или новее (проверено в Google Colab и на macOS с Python 3.15).
 
 В Google Colab: открыть [notebooks/twotower_colab.ipynb](https://colab.research.google.com/github/Sandrolek/rec_sys/blob/main/notebooks/twotower_colab.ipynb), включить T4 GPU и выполнить все ячейки. Ноутбук клонирует репозиторий и запускает те же bash-скрипты.
 

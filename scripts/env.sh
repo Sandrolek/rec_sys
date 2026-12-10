@@ -7,7 +7,8 @@
 #   USE_SYSTEM_PYTHON=1    не создавать venv, работать в системном python
 #                          (в Google Colab включается само: torch с CUDA там уже установлен)
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# BASH_SOURCE есть только в bash; если файл подключили из zsh (оболочка macOS по умолчанию), путь к нему в $0
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
 cd "$ROOT"
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
 
