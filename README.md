@@ -21,6 +21,8 @@ bash scripts/run_all.sh            # всё исследование: Last.fm �
 
 В Google Colab: открыть [notebooks/twotower_colab.ipynb](https://colab.research.google.com/github/Sandrolek/rec_sys/blob/main/notebooks/twotower_colab.ipynb), включить T4 GPU и выполнить все ячейки. Ноутбук клонирует репозиторий и запускает те же bash-скрипты.
 
+Как показать работу, читать вывод `predict.sh` и отвечать на частые вопросы — [DEMO.md](DEMO.md).
+
 ## Результаты
 
 Всё посчитано в Google Colab на T4: весь ноутбук занял около 15 минут, эпоха на Last.fm — 1.8 минуты. Полный отчёт — [results/REPORT.md](results/REPORT.md), метрики каждого запуска — `results/*.json`.
@@ -144,6 +146,7 @@ scripts/               bash-скрипты
 notebooks/             ноутбук для Google Colab
 weights/               веса двух моделей для MovieLens-100k: алгоритм авторов и он же с logQ (по 1.2 МБ)
 results/               метрики всех запусков и отчёт
+DEMO.md                что запустить при показе и ответы на частые вопросы
 ```
 
 ## Ресурсы
