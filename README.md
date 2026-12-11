@@ -8,22 +8,9 @@
 | Демонстрационный датасет | [lastfm-1k-twotower](https://huggingface.co/datasets/DanielRegaladoCardoso/lastfm-1k-twotower): прослушивания музыки, 992 пользователя, 1.5 млн треков, 19 млн событий |
 | Другой датасет | [movielens-100k](https://huggingface.co/datasets/DukeNLPGroup/movielens-100k): оценки фильмов, 943 пользователя, 1682 фильма, 100 тыс. оценок |
 
-## Быстрый старт
-
-```bash
-bash scripts/predict.sh            # веса + датасет → вероятности следующего фильма, MovieLens-100k
-WEIGHTS=weights/twotower_ml100k_logq.pt bash scripts/predict.sh   # то же на весах модели с logQ
-bash scripts/predict.sh lastfm 2   # то же для Last.fm 1K на весах авторов (скачает около 620 МБ)
-bash scripts/run_all.sh            # всё исследование: Last.fm → MovieLens → отчёт
-```
-
-Скрипты сами создают venv, ставят зависимости и скачивают данные и веса с Hugging Face. Нужны bash, curl и Python 3.10 или новее (проверено в Google Colab и на macOS с Python 3.15).
-
-В Google Colab: открыть [notebooks/twotower_colab.ipynb](https://colab.research.google.com/github/Sandrolek/rec_sys/blob/main/notebooks/twotower_colab.ipynb), включить T4 GPU и выполнить все ячейки. Ноутбук клонирует репозиторий и запускает те же bash-скрипты.
-
 ## Результаты
 
-Всё посчитано в Google Colab на T4: весь ноутбук занял около 15 минут, эпоха на Last.fm — 1.8 минуты. Полный отчёт — [results/REPORT.md](results/REPORT.md), метрики каждого запуска — `results/*.json`.
+Всё посчитано в [Google Colab](https://colab.research.google.com/github/Sandrolek/rec_sys/blob/main/notebooks/twotower_colab.ipynb) на T4: весь ноутбук занял около 15 минут, эпоха на Last.fm — 1.8 минуты. Полный отчёт — [results/REPORT.md](results/REPORT.md), метрики каждого запуска — `results/*.json`.
 
 ### Итог
 
@@ -119,6 +106,11 @@ Recall@K в тестовом периоде, из выдачи убрано вс
 **Бейзлайны.** Случайная выдача (точные формулы) и топ популярного по числу пользователей в train. Каталоги отличаются на три порядка, поэтому датасеты сравниваются по отношению метрики к бейзлайну, а не по самим значениям.
 
 ## Скрипты
+
+```bash
+bash scripts/predict.sh   # веса + датасет → вероятности следующего объекта
+bash scripts/run_all.sh   # всё исследование целиком
+```
 
 | Скрипт | Что делает |
 |---|---|
